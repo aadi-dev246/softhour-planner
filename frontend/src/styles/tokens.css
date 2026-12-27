@@ -1,0 +1,66 @@
+/* Softhour Planner — Cozy Nature Design Tokens */
+
+:root,
+[data-theme="light"] {
+  /* Cozy Meadow (Light) */
+  --bg-canvas: #f9f6f0;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1ece1;
+
+  --text-primary: #243028;
+  --text-secondary: #556358;
+  --text-muted: #7e8c80;
+
+  --accent-primary: #6b8e76;
+  --accent-primary-hover: #587963;
+  --accent-secondary: #c7d6c5;
+
+  --border-soft: #e4ddd0;
+
+  --status-success: #5b8a68;
+  --status-warning: #c98a4b;
+  --status-danger: #b85c5c;
+  --status-water: #5b8fa8;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Shape & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 4px 20px -2px rgba(36, 48, 40, 0.05), 0 1px 3px rgba(36, 48, 40, 0.03);
+  --shadow-float: 0 12px 32px -4px rgba(36, 48, 40, 0.1);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Twilight Plum (Dark) */
+  --bg-canvas: #1a1523;
+  --bg-surface: #241e30;
+  --bg-surface-muted: #2f273e;
+
+  --text-primary: #f2ecf7;
+  --text-secondary: #b8acc8;
+  --text-muted: #837697;
+
+  --accent-primary: #7fa38a;
+  --accent-primary-hover: #91b49c;
+  --accent-secondary: #463959;
+
+  --border-soft: #372e47;
+
+  --status-success: #7fa38a;
+  --status-warning: #d9a066;
+  --status-danger: #d47a82;
+  --status-water: #78acc4;
+
+  --shadow-card: 0 4px 20px -2px rgba(10, 6, 18, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-float: 0 12px 32px -4px rgba(10, 6, 18, 0.5);
+
+  color-scheme: dark;
+}

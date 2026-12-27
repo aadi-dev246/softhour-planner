@@ -1,0 +1,74 @@
+name: Deploy Production (Gated Template)
+
+# TEMPLATE ONLY: Configure the GitHub 'production' environment (required reviewers +
+# secrets) and target VPS/registry before enabling actual deployments.
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Immutable release tag (e.g. v1.0.0) or commit SHA (never 'latest')"
+        required: true
+        type: string
+      previous_image_tag:
+        description: "Optional previous compatible app image tag for manual rollback reference"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Production (Protected)
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate release identifier
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          if [[ -z "$IMAGE_TAG" || "$IMAGE_TAG" == "latest" ]]; then
+            echo "ERROR: An explicit immutable release tag or commit SHA is required (never 'latest')." >&2
+            exit 1
+          fi
+          if ! [[ "$IMAGE_TAG" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+|[0-9a-f]{7,40})$ ]]; then
+            echo "ERROR: IMAGE_TAG '$IMAGE_TAG' must match semver vX.Y.Z or a 7-40 char hex SHA." >&2
+            exit 1
+          fi
+
+      - name: Verify production deployment prerequisites are configured
+        env:
+          DEPLOY_HOST: ${{ secrets.PROD_SSH_HOST }}
+          DEPLOY_USER: ${{ secrets.PROD_SSH_USER }}
+          DEPLOY_PATH: ${{ secrets.PROD_DEPLOY_PATH }}
+        run: |
+          if [[ -z "$DEPLOY_HOST" || -z "$DEPLOY_USER" || -z "$DEPLOY_PATH" ]]; then
+            echo "ERROR: Production environment secrets (PROD_SSH_HOST, PROD_SSH_USER, PROD_DEPLOY_PATH, PROD_SSH_KEY) are not configured yet." >&2
+            exit 1
+          fi
+
+      # Placeholder gated deployment steps once PROD_SSH_* and registry secrets exist:
+      # 1. Authenticate over SSH using PROD_SSH_KEY (with known_hosts verification).
+      # 2. Record currently running image tag for application-only rollback reference.
+      # 3. Back up MySQL before migrations:
+      #      ./scripts/backup_mysql.sh --tier daily
+      # 4. Pull/build approved immutable tag ($IMAGE_TAG) and run controlled migration:
+      #      docker compose run --rm backend alembic upgrade head
+      #    (NEVER run 'alembic downgrade' automatically on failure.)
+      # 5. Start/update services:
+      #      docker compose up -d
+      # 6. Verify healthcheck:
+      #      curl -fsS https://<YOUR_DOMAIN>/api/v1/health
+      # 7. If healthcheck fails and schema is backward-compatible with PREVIOUS_IMAGE_TAG,
+      #    re-deploy PREVIOUS_IMAGE_TAG; otherwise halt and inspect logs/backups manually.

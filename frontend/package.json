@@ -1,0 +1,27 @@
+{
+  "name": "softhour-planner-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test src/lib/dateUtils.test.js src/features/pwa/pwaStage2.test.js src/features/command-palette/commandPalette.test.js src/features/calendar/calendarRecurrence.test.js src/features/calendar/calendarSuggestions.test.js src/features/tasks/taskHelpers.test.js src/features/settings/accountSecurity.test.js src/features/settings/dataExport.test.js src/features/reading/readingLibrary.test.js src/features/goals/goals.test.js src/features/garden/gardenHelpers.test.js src/features/wellness/utils/waterMigration.test.js src/features/wellness/utils/breathingHelpers.test.js src/features/wellness/utils/wellnessHelpers.test.js src/features/wellness/utils/sleepHelpers.test.js src/features/budget/utils/currency.test.js src/features/budget/utils/budgetHelpers.test.js src/features/dashboard/dashboardHelpers.test.js src/features/dashboard/dashboardComponents.test.js"
+  },
+  "dependencies": {
+    "framer-motion": "^11.15.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.1.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
