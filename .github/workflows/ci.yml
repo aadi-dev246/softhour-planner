@@ -26,12 +26,10 @@ jobs:
         env:
           MYSQL_ROOT_PASSWORD: ci_root_password_only
           MYSQL_DATABASE: softhour_planner
-          MYSQL_USER: ci_user
-          MYSQL_PASSWORD: ci_user_password_only
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uci_user -pci_user_password_only --silent"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci_root_password_only --silent"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
@@ -43,7 +41,7 @@ jobs:
       COOKIE_SECURE: "false"
       COOKIE_SAMESITE: lax
       JWT_SECRET_KEY: ci-only-disposable-jwt-secret-key-at-least-32-chars
-      DATABASE_URL: mysql+pymysql://ci_user:ci_user_password_only@127.0.0.1:3306/softhour_planner?charset=utf8mb4
+      DATABASE_URL: mysql+pymysql://root:ci_root_password_only@127.0.0.1:3306/softhour_planner?charset=utf8mb4
       CORS_ORIGINS: '["http://127.0.0.1:5173"]'
       TRUSTED_PROXY_IPS: 127.0.0.1
 
