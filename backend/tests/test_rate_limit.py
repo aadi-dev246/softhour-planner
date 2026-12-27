@@ -69,6 +69,22 @@ def test_resolve_client_ip_trusted_proxy_and_forged_headers():
     assert resolve_client_ip(_make_request("172.18.0.5", "bad-ip"), "172.16.0.0/12") == "172.18.0.5"
 
 
+def test_resolve_client_ip_narrow_default_rejects_unrelated_private_networks():
+    # Safe default 127.0.0.1 trusts loopback proxy only, rejecting unrelated RFC1918 networks
+    loopback_req = _make_request("127.0.0.1", "203.0.113.55")
+    assert resolve_client_ip(loopback_req, "127.0.0.1") == "203.0.113.55"
+
+    for private_peer in ("172.18.0.5", "10.0.0.8"):
+        forged_private = _make_request(private_peer, "203.0.113.99")
+        assert resolve_client_ip(forged_private, "127.0.0.1") == private_peer
+
+    # Exact /32 proxy IP trusts only that proxy, not sibling containers
+    exact_proxy = _make_request("172.24.0.4", "203.0.113.77")
+    assert resolve_client_ip(exact_proxy, "127.0.0.1,172.24.0.4/32") == "203.0.113.77"
+    sibling = _make_request("172.24.0.9", "203.0.113.77")
+    assert resolve_client_ip(sibling, "127.0.0.1,172.24.0.4/32") == "172.24.0.9"
+
+
 def test_login_and_register_rate_limiting_http_429_and_success_preserved(client):
     # Register limit is 5/min
     for idx in range(5):

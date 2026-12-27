@@ -83,5 +83,6 @@ Required secrets in the GitHub `production` environment (with **Required reviewe
 
 ## 14. Troubleshooting, 15. Known Limitations & 16. Pre-Enablement Steps
 
-- **Limitations:** `actionlint` and `docker` are not installed on the local Windows dev host, so Docker build and GitHub Actions runner execution are verified once pushed to GitHub.
-- **Before enabling `deploy.yml`:** Create GitHub repo & push `main`, configure `production` environment reviewers/secrets, provision Linux VPS with `.env.production`, and replace placeholder SSH/registry steps.
+- **Verified CI Status:** `.github/workflows/ci.yml` has been verified live on GitHub Actions (`Backend Tests & Migrations`, `Frontend Tests & Vite PWA Build`, and `Docker Image & Compose Validation` all passing).
+- **Local Limitations:** `actionlint` and `docker` are not installed on the local Windows dev host, so multi-container Compose runtime startup remains deferred until Docker Engine is available.
+- **Before enabling `deploy.yml`:** Configure `production` environment reviewers/secrets, provision Linux VPS + domain with `.env.production`, verify `TRUSTED_PROXY_IPS`, and replace placeholder SSH/registry steps.

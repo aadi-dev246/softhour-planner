@@ -55,4 +55,9 @@
 - Production deployment hardening *(Milestone 4.4 — Stages 1–4 Complete; External Infra Pending)*:
   - **Implemented & Verified:** Repository `.gitignore`/Git prep (`main`), production `config.py` fail-fast validation, trusted-proxy auth rate limiting (`111` backend tests passing), privacy-safe structured JSON logging, live MySQL 8.0 backup & restore DR (`scripts/backup_mysql.sh`, `scripts/restore_mysql.sh`), `78` frontend tests, Vite PWA build, and `alembic check` (`696a1e9a23b6`).
   - **Implemented, Runtime Verification Pending:** `Dockerfile`s, `nginx.conf`, `Caddyfile`, `docker-compose.yml`, `age`/`gpg` encryption round-trip, and `.github/workflows/ci.yml` / `deploy.yml` (Docker, `age`/`gpg`, and `actionlint` unavailable on Windows host).
-  - **Not Configured (External Infrastructure):** GitHub remote repository, `production` environment secrets, Linux VPS, domain/DNS, and off-host backup bucket. *Production deployment has not occurred.*
+  - **Not Configured (External Infrastructure):** Linux VPS, domain/DNS, `production` environment secrets, and off-host backup bucket. *Production deployment has not occurred.*
+
+### Milestone 5: Repository, CI Verification & Zero-Cost Deployment Readiness *(Stages 1–3 Complete; VPS/Domain Deferred)*
+- **Stage 1:** Initialized GitHub remote (`aadi-dev246/softhour-planner`) and pushed clean `main` baseline.
+- **Stage 2:** Verified `.github/workflows/ci.yml` end-to-end on GitHub Actions (backend + MySQL 8.0, frontend + PWA build, Docker Buildx + Compose syntax).
+- **Stage 3:** Tightened `TRUSTED_PROXY_IPS` safe defaults (`127.0.0.1`), documented zero-cost hosting tradeoffs and future VPS/DNS/HTTPS/monitoring requirements, and verified full test/build/migration/hygiene suite.

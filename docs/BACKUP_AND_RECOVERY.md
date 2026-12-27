@@ -6,7 +6,7 @@
 
 - **Endpoints protected:** `POST /api/v1/auth/login` (`10` req/min/IP) and `POST /api/v1/auth/register` (`5` req/min/IP), configurable via `RATE_LIMIT_ENABLED`, `LOGIN_RATE_LIMIT_MAX_REQUESTS`, `LOGIN_RATE_LIMIT_WINDOW_SECONDS`, `REGISTER_RATE_LIMIT_MAX_REQUESTS`, and `REGISTER_RATE_LIMIT_WINDOW_SECONDS`.
 - **Response on limit exceeded:** HTTP `429` with `{"error": {"code": "RATE_LIMITED", ...}}` and `Retry-After` header.
-- **Trusted Proxy IP Resolution (`TRUSTED_PROXY_IPS`):** `X-Forwarded-For` is trusted **only** when the direct peer IP belongs to `TRUSTED_PROXY_IPS` (default `127.0.0.1` in dev; Docker bridge CIDRs in `.env.production.example`). Untrusted clients cannot spoof `X-Forwarded-For`.
+- **Trusted Proxy IP Resolution (`TRUSTED_PROXY_IPS`):** `X-Forwarded-For` is trusted **only** when the direct peer IP belongs to `TRUSTED_PROXY_IPS` (defaults safely to `127.0.0.1`; do **not** trust broad `172.16.0.0/12` or `10.0.0.0/8` CIDRs). After deployment, inspect the live `proxy` container IP or `softhour_internal` subnet and pin `TRUSTED_PROXY_IPS` to that exact address. Untrusted clients cannot spoof `X-Forwarded-For`.
 - **Multi-Worker Limitation:** The built-in sliding-window limiter is process-local in-memory, which is thread-safe for the recommended `UVICORN_WORKERS=1` single-VPS deployment. If scaled to multiple workers or replicas, add edge/reverse-proxy rate limiting or a shared store.
 
 ---

@@ -1030,3 +1030,28 @@ Created `.github/workflows/ci.yml` (MySQL 8.0 service + Alembic migrations/check
 
 ### Remaining External Infrastructure & Pending Runtime Checks
 - Docker Engine / Compose runtime, `age`/`gpg` encryption round-trip, `shellcheck`/`actionlint`, GitHub remote + runner execution, VPS + DNS + Caddy ACME HTTPS, and off-host S3/rsync target. **Production deployment has not occurred.**
+
+
+---
+
+## Milestone 5 — Stages 1–3: GitHub Repository, CI Verification & Zero-Cost Deployment Readiness
+
+### Stage 1: GitHub Repository Baseline
+- Created initial baseline commit `f67753b980e401b911e5cab0183d0e4f6112872f` (`306` audited files) on `main` and pushed to `https://github.com/aadi-dev246/softhour-planner`.
+
+### Stage 2: GitHub Actions CI Verification
+- Diagnosed initial MySQL CI service privilege error (`ci_user` lacked `CREATE DATABASE` permission for `softhour_planner_test` in `backend/tests/conftest.py`) and updated `.github/workflows/ci.yml` in commit `3300f3d95c4fe38b947ff3b13679eeece0dff7af`.
+- Verified full green GitHub Actions CI run (`https://github.com/aadi-dev246/softhour-planner/actions/runs/52162842391`):
+  - `Backend Tests & Migrations`: `success`
+  - `Frontend Tests & Vite PWA Build`: `success`
+  - `Docker Image & Compose Validation`: `success`
+
+### Stage 3: Zero-Cost Deployment Readiness
+- **Trusted Proxy Correction:** Replaced broad `172.16.0.0/12,10.0.0.0/8,127.0.0.1` in `.env.production.example` and `backend/Dockerfile` with the safe default `127.0.0.1`, added `test_resolve_client_ip_narrow_default_rejects_unrelated_private_networks` in `backend/tests/test_rate_limit.py`, and documented post-deployment proxy IP verification in `docs/PRODUCTION_DEPLOYMENT.md` and `docs/BACKUP_AND_RECOVERY.md`.
+- **Zero-Cost Hosting & Future Infra Documentation:** Documented free static, backend, managed MySQL, tunnel, and trial limitations (Stage 3C) and future domain/DNS/VPS/firewall/HTTPS/migration/backup/monitoring requirements (Stage 3D) in `docs/PRODUCTION_DEPLOYMENT.md`, `docs/CI_CD.md`, and `docs/DEVELOPMENT_ROADMAP.md`.
+- **Verification Results:**
+  - Backend (`pytest tests -v`): `112 passed, 1 warning`
+  - Frontend (`npm test` & `npm run build`): `78 passed, 0 failed`; Vite production build succeeded
+  - Alembic (`alembic current` & `alembic check`): `696a1e9a23b6 (head)`, `No new upgrade operations detected.`
+  - Secret hygiene: `git ls-files` contains only `.env.production.example`, `backend/.env.example`, and `frontend/.env.example` (no `.env` or `.env.production`).
+  - Docker runtime on Windows host: Docker is not installed locally; multi-container runtime startup remains deferred until Docker Engine is available. **Production deployment has not occurred.**
